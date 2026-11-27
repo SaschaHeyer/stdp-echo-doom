@@ -1,0 +1,218 @@
+[
+  {
+    "seed": 0,
+    "elapsed_s": 354.7,
+    "phase1_mapping_A": {
+      "pre_probe_acc": 0.36666666666666664,
+      "post_probe_acc": 0.9833333333333333,
+      "post_spont_hz": 1.0355,
+      "post_doom": {
+        "correct_action_frac": 0.7305699481865285,
+        "kill_rate": 0.8666666666666667,
+        "mean_steps": 12.866666666666667,
+        "mean_reward": 33.4
+      },
+      "train_curve": [
+        0.35,
+        0.55,
+        0.6,
+        0.85,
+        0.8,
+        0.75,
+        0.6,
+        0.5,
+        0.85,
+        0.85,
+        0.85,
+        0.7,
+        0.5,
+        0.95,
+        0.5
+      ],
+      "weights": {
+        "w_target_mean": 0.3834147055943807,
+        "w_offtarget_mean": 0.0808235468963782,
+        "w_ratio": 4.74384904297688,
+        "w_global_mean": 0.1337960958480835
+      }
+    },
+    "phase2_mapping_B_reversal": {
+      "pre_probe_acc": 0.016666666666666666,
+      "post_probe_acc": 0.8666666666666667,
+      "post_spont_hz": 1.447,
+      "post_doom": {
+        "correct_action_frac": 0.782608695652174,
+        "kill_rate": 1.0,
+        "mean_steps": 7.666666666666667,
+        "mean_reward": 71.66666666666667
+      },
+      "train_curve": [
+        0.25,
+        0.35,
+        0.5,
+        0.45,
+        0.7,
+        0.85,
+        0.9,
+        0.75,
+        0.65,
+        0.75,
+        0.6,
+        0.75,
+        0.45,
+        0.75,
+        0.6
+      ],
+      "weights": {
+        "w_target_mean": 0.3900910019874573,
+        "w_offtarget_mean": 0.142477052907149,
+        "w_ratio": 2.73792160932523,
+        "w_global_mean": 0.15831883251667023
+      }
+    }
+  },
+  {
+    "seed": 1,
+    "elapsed_s": 338.77,
+    "phase1_mapping_A": {
+      "pre_probe_acc": 0.5666666666666667,
+      "post_probe_acc": 0.8833333333333333,
+      "post_spont_hz": 1.0295,
+      "post_doom": {
+        "correct_action_frac": 0.8198198198198198,
+        "kill_rate": 1.0,
+        "mean_steps": 7.4,
+        "mean_reward": 73.06666666666666
+      },
+      "train_curve": [
+        0.65,
+        0.95,
+        0.9,
+        1.0,
+        0.85,
+        0.95,
+        0.85,
+        1.0,
+        0.9,
+        0.85,
+        0.85,
+        0.8,
+        0.7,
+        0.85,
+        1.0
+      ],
+      "weights": {
+        "w_target_mean": 0.4065723220507304,
+        "w_offtarget_mean": 0.17281328017512956,
+        "w_ratio": 2.3526682766434885,
+        "w_global_mean": 0.13247433304786682
+      }
+    },
+    "phase2_mapping_B_reversal": {
+      "pre_probe_acc": 0.11666666666666667,
+      "post_probe_acc": 0.5666666666666667,
+      "post_spont_hz": 1.569,
+      "post_doom": {
+        "correct_action_frac": 0.4930555555555556,
+        "kill_rate": 0.4666666666666667,
+        "mean_steps": 19.2,
+        "mean_reward": -32.4
+      },
+      "train_curve": [
+        0.15,
+        0.05,
+        0.2,
+        0.15,
+        0.3,
+        0.2,
+        0.45,
+        0.1,
+        0.45,
+        0.25,
+        0.25,
+        0.1,
+        0.3,
+        0.2,
+        0.4
+      ],
+      "weights": {
+        "w_target_mean": 0.3636534909407298,
+        "w_offtarget_mean": 0.07383950512545805,
+        "w_ratio": 4.924917770275671,
+        "w_global_mean": 0.1562316119670868
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "elapsed_s": 273.91,
+    "phase1_mapping_A": {
+      "pre_probe_acc": 0.3333333333333333,
+      "post_probe_acc": 0.7666666666666667,
+      "post_spont_hz": 1.012,
+      "post_doom": {
+        "correct_action_frac": 0.6666666666666666,
+        "kill_rate": 0.6,
+        "mean_steps": 14.0,
+        "mean_reward": -1.2
+      },
+      "train_curve": [
+        0.75,
+        0.85,
+        0.95,
+        0.8,
+        0.9,
+        0.85,
+        0.9,
+        0.95,
+        0.8,
+        0.95,
+        0.9,
+        0.85,
+        0.7,
+        0.75,
+        0.8
+      ],
+      "weights": {
+        "w_target_mean": 0.40505853295326233,
+        "w_offtarget_mean": 0.0789346182718873,
+        "w_ratio": 5.131570175687092,
+        "w_global_mean": 0.1308000236749649
+      }
+    },
+    "phase2_mapping_B_reversal": {
+      "pre_probe_acc": 0.15,
+      "post_probe_acc": 0.5833333333333334,
+      "post_spont_hz": 1.784,
+      "post_doom": {
+        "correct_action_frac": 0.589622641509434,
+        "kill_rate": 0.5333333333333333,
+        "mean_steps": 14.133333333333333,
+        "mean_reward": -14.4
+      },
+      "train_curve": [
+        0.0,
+        0.35,
+        0.65,
+        0.7,
+        0.7,
+        0.65,
+        0.6,
+        0.7,
+        0.3,
+        0.55,
+        0.5,
+        0.65,
+        0.75,
+        0.6,
+        0.3
+      ],
+      "weights": {
+        "w_target_mean": 0.3782964845498403,
+        "w_offtarget_mean": 0.059862582478672266,
+        "w_ratio": 6.319414714268618,
+        "w_global_mean": 0.16084563732147217
+      }
+    }
+  }
+]

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+results/*.npz
+results/*.png
+vendor/
+.DS_Store

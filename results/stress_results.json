@@ -1,0 +1,636 @@
+{
+  "opposite_mapping": [
+    {
+      "seed": 0,
+      "condition": "sfpe",
+      "motor_to_action": [
+        2,
+        0,
+        1
+      ],
+      "use_axonal_delays": false,
+      "elapsed_s": 101.85,
+      "pre_probe": {
+        "accuracy": 0.16666666666666666,
+        "spont_rate_hz": 0.831,
+        "confusion": [
+          [
+            0,
+            15,
+            5
+          ],
+          [
+            8,
+            10,
+            2
+          ],
+          [
+            8,
+            12,
+            0
+          ]
+        ]
+      },
+      "post_probe": {
+        "accuracy": 0.4666666666666667,
+        "spont_rate_hz": 1.033,
+        "confusion": [
+          [
+            7,
+            5,
+            8
+          ],
+          [
+            3,
+            15,
+            2
+          ],
+          [
+            7,
+            7,
+            6
+          ]
+        ]
+      },
+      "delta_probe_acc": 0.30000000000000004,
+      "pre_doom": {
+        "correct_action_frac": 0.47249190938511326,
+        "kill_rate": 0.3333333333333333,
+        "mean_steps": 20.6,
+        "mean_reward": -75.0
+      },
+      "post_doom": {
+        "correct_action_frac": 0.4556213017751479,
+        "kill_rate": 0.2,
+        "mean_steps": 22.533333333333335,
+        "mean_reward": -94.86666666666666
+      },
+      "delta_doom_acc": -0.016870607609965338,
+      "train": {
+        "n_steps": 300,
+        "online_acc_all": 0.49,
+        "online_acc_first_q": 0.5866666666666667,
+        "online_acc_last_q": 0.4666666666666667,
+        "online_pos_reward_frac": 0.5266666666666666,
+        "episodes_done": 14,
+        "episodes_killed": 6,
+        "online_curve_20step": [
+          0.5,
+          0.4,
+          0.6,
+          0.8,
+          0.65,
+          0.45,
+          0.4,
+          0.5,
+          0.5,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.6,
+          0.25
+        ]
+      },
+      "pre_weights": {
+        "w_target_mean": 0.11728116124868393,
+        "w_offtarget_mean": 0.12008165443936984,
+        "w_ratio": 0.9766784259947059,
+        "w_global_mean": 0.12006745487451553
+      },
+      "post_weights": {
+        "w_target_mean": 0.3221944073836009,
+        "w_offtarget_mean": 0.03405489050783217,
+        "w_ratio": 9.461031956907936,
+        "w_global_mean": 0.13490015268325806
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "sfpe",
+      "motor_to_action": [
+        2,
+        0,
+        1
+      ],
+      "use_axonal_delays": false,
+      "elapsed_s": 102.8,
+      "pre_probe": {
+        "accuracy": 0.05,
+        "spont_rate_hz": 0.828,
+        "confusion": [
+          [
+            1,
+            2,
+            17
+          ],
+          [
+            4,
+            2,
+            14
+          ],
+          [
+            7,
+            13,
+            0
+          ]
+        ]
+      },
+      "post_probe": {
+        "accuracy": 0.7166666666666667,
+        "spont_rate_hz": 1.142,
+        "confusion": [
+          [
+            18,
+            2,
+            0
+          ],
+          [
+            6,
+            14,
+            0
+          ],
+          [
+            2,
+            7,
+            11
+          ]
+        ]
+      },
+      "delta_probe_acc": 0.6666666666666666,
+      "pre_doom": {
+        "correct_action_frac": 0.17765042979942694,
+        "kill_rate": 0.2,
+        "mean_steps": 23.266666666666666,
+        "mean_reward": -87.13333333333334
+      },
+      "post_doom": {
+        "correct_action_frac": 0.40540540540540543,
+        "kill_rate": 0.4,
+        "mean_steps": 17.266666666666666,
+        "mean_reward": -40.2
+      },
+      "delta_doom_acc": 0.2277549756059785,
+      "train": {
+        "n_steps": 300,
+        "online_acc_all": 0.47,
+        "online_acc_first_q": 0.37333333333333335,
+        "online_acc_last_q": 0.5066666666666667,
+        "online_pos_reward_frac": 0.5533333333333333,
+        "episodes_done": 13,
+        "episodes_killed": 6,
+        "online_curve_20step": [
+          0.2,
+          0.4,
+          0.5,
+          0.45,
+          0.6,
+          0.45,
+          0.75,
+          0.4,
+          0.4,
+          0.3,
+          0.6,
+          0.45,
+          0.5,
+          0.45,
+          0.6
+        ]
+      },
+      "pre_weights": {
+        "w_target_mean": 0.12061577041943868,
+        "w_offtarget_mean": 0.12110922733942668,
+        "w_ratio": 0.9959255216895653,
+        "w_global_mean": 0.12008333951234818
+      },
+      "post_weights": {
+        "w_target_mean": 0.4023846586545308,
+        "w_offtarget_mean": 0.033449851480933525,
+        "w_ratio": 12.029490142396918,
+        "w_global_mean": 0.13776296377182007
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "sfpe",
+      "motor_to_action": [
+        2,
+        0,
+        1
+      ],
+      "use_axonal_delays": false,
+      "elapsed_s": 92.52,
+      "pre_probe": {
+        "accuracy": 0.18333333333333332,
+        "spont_rate_hz": 0.779,
+        "confusion": [
+          [
+            3,
+            13,
+            4
+          ],
+          [
+            8,
+            2,
+            10
+          ],
+          [
+            3,
+            11,
+            6
+          ]
+        ]
+      },
+      "post_probe": {
+        "accuracy": 0.7166666666666667,
+        "spont_rate_hz": 1.161,
+        "confusion": [
+          [
+            8,
+            3,
+            9
+          ],
+          [
+            0,
+            18,
+            2
+          ],
+          [
+            1,
+            2,
+            17
+          ]
+        ]
+      },
+      "delta_probe_acc": 0.5333333333333333,
+      "pre_doom": {
+        "correct_action_frac": 0.24825174825174826,
+        "kill_rate": 0.4,
+        "mean_steps": 19.066666666666666,
+        "mean_reward": -51.0
+      },
+      "post_doom": {
+        "correct_action_frac": 0.5913461538461539,
+        "kill_rate": 0.7333333333333333,
+        "mean_steps": 13.866666666666667,
+        "mean_reward": 8.266666666666667
+      },
+      "delta_doom_acc": 0.3430944055944056,
+      "train": {
+        "n_steps": 300,
+        "online_acc_all": 0.5466666666666666,
+        "online_acc_first_q": 0.26666666666666666,
+        "online_acc_last_q": 0.6533333333333333,
+        "online_pos_reward_frac": 0.6133333333333333,
+        "episodes_done": 17,
+        "episodes_killed": 9,
+        "online_curve_20step": [
+          0.1,
+          0.45,
+          0.35,
+          0.25,
+          0.5,
+          0.75,
+          0.6,
+          0.5,
+          0.7,
+          0.8,
+          0.55,
+          0.7,
+          0.7,
+          0.6,
+          0.65
+        ]
+      },
+      "pre_weights": {
+        "w_target_mean": 0.12098682423432668,
+        "w_offtarget_mean": 0.11848652859528859,
+        "w_ratio": 1.0211019401840886,
+        "w_global_mean": 0.11999471485614777
+      },
+      "post_weights": {
+        "w_target_mean": 0.419609397649765,
+        "w_offtarget_mean": 0.043996313431610666,
+        "w_ratio": 9.537376314540985,
+        "w_global_mean": 0.14038147032260895
+      }
+    }
+  ],
+  "axonal_delays": [
+    {
+      "seed": 0,
+      "condition": "sfpe",
+      "motor_to_action": [
+        0,
+        1,
+        2
+      ],
+      "use_axonal_delays": true,
+      "elapsed_s": 669.33,
+      "pre_probe": {
+        "accuracy": 0.45,
+        "spont_rate_hz": 0.8225,
+        "confusion": [
+          [
+            3,
+            1,
+            16
+          ],
+          [
+            4,
+            8,
+            8
+          ],
+          [
+            0,
+            4,
+            16
+          ]
+        ]
+      },
+      "post_probe": {
+        "accuracy": 0.9333333333333333,
+        "spont_rate_hz": 0.9715,
+        "confusion": [
+          [
+            20,
+            0,
+            0
+          ],
+          [
+            2,
+            16,
+            2
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "delta_probe_acc": 0.48333333333333334,
+      "pre_doom": {
+        "correct_action_frac": 0.1839080459770115,
+        "kill_rate": 0.13333333333333333,
+        "mean_steps": 23.2,
+        "mean_reward": -89.73333333333333
+      },
+      "post_doom": {
+        "correct_action_frac": 0.6666666666666666,
+        "kill_rate": 0.7333333333333333,
+        "mean_steps": 13.0,
+        "mean_reward": 23.2
+      },
+      "delta_doom_acc": 0.48275862068965514,
+      "train": {
+        "n_steps": 300,
+        "online_acc_all": 0.69,
+        "online_acc_first_q": 0.5466666666666666,
+        "online_acc_last_q": 0.6266666666666667,
+        "online_pos_reward_frac": 0.8133333333333334,
+        "episodes_done": 29,
+        "episodes_killed": 28,
+        "online_curve_20step": [
+          0.05,
+          0.5,
+          0.85,
+          0.9,
+          0.9,
+          0.9,
+          0.6,
+          0.8,
+          0.8,
+          0.85,
+          0.65,
+          0.65,
+          0.5,
+          0.8,
+          0.6
+        ]
+      },
+      "pre_weights": {
+        "w_target_mean": 0.11922369400660197,
+        "w_offtarget_mean": 0.11911038806041081,
+        "w_ratio": 1.0009512683825166,
+        "w_global_mean": 0.12006745487451553
+      },
+      "post_weights": {
+        "w_target_mean": 0.40717525283495587,
+        "w_offtarget_mean": 0.08039451017975807,
+        "w_ratio": 5.064714641889509,
+        "w_global_mean": 0.13221915066242218
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "sfpe",
+      "motor_to_action": [
+        0,
+        1,
+        2
+      ],
+      "use_axonal_delays": true,
+      "elapsed_s": 606.43,
+      "pre_probe": {
+        "accuracy": 0.6166666666666667,
+        "spont_rate_hz": 0.8205,
+        "confusion": [
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            10,
+            6,
+            4
+          ],
+          [
+            0,
+            6,
+            14
+          ]
+        ]
+      },
+      "post_probe": {
+        "accuracy": 0.9833333333333333,
+        "spont_rate_hz": 0.939,
+        "confusion": [
+          [
+            19,
+            0,
+            1
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "delta_probe_acc": 0.3666666666666666,
+      "pre_doom": {
+        "correct_action_frac": 0.36531365313653136,
+        "kill_rate": 0.5333333333333333,
+        "mean_steps": 18.066666666666666,
+        "mean_reward": -26.666666666666668
+      },
+      "post_doom": {
+        "correct_action_frac": 0.8648648648648649,
+        "kill_rate": 0.9333333333333333,
+        "mean_steps": 7.4,
+        "mean_reward": 64.2
+      },
+      "delta_doom_acc": 0.49955121172833356,
+      "train": {
+        "n_steps": 300,
+        "online_acc_all": 0.8266666666666667,
+        "online_acc_first_q": 0.8133333333333334,
+        "online_acc_last_q": 0.6933333333333334,
+        "online_pos_reward_frac": 0.9033333333333333,
+        "episodes_done": 32,
+        "episodes_killed": 29,
+        "online_curve_20step": [
+          0.7,
+          0.8,
+          0.9,
+          0.9,
+          0.9,
+          1.0,
+          0.75,
+          1.0,
+          0.9,
+          0.85,
+          0.95,
+          0.75,
+          0.55,
+          0.8,
+          0.65
+        ]
+      },
+      "pre_weights": {
+        "w_target_mean": 0.12057214975357056,
+        "w_offtarget_mean": 0.12113103767236073,
+        "w_ratio": 0.9953860882435278,
+        "w_global_mean": 0.12008333951234818
+      },
+      "post_weights": {
+        "w_target_mean": 0.4015105863412221,
+        "w_offtarget_mean": 0.1405308781346927,
+        "w_ratio": 2.8570986794545736,
+        "w_global_mean": 0.12901054322719574
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "sfpe",
+      "motor_to_action": [
+        0,
+        1,
+        2
+      ],
+      "use_axonal_delays": true,
+      "elapsed_s": 664.99,
+      "pre_probe": {
+        "accuracy": 0.48333333333333334,
+        "spont_rate_hz": 0.781,
+        "confusion": [
+          [
+            10,
+            2,
+            8
+          ],
+          [
+            10,
+            9,
+            1
+          ],
+          [
+            5,
+            5,
+            10
+          ]
+        ]
+      },
+      "post_probe": {
+        "accuracy": 0.7166666666666667,
+        "spont_rate_hz": 0.993,
+        "confusion": [
+          [
+            7,
+            0,
+            13
+          ],
+          [
+            0,
+            17,
+            3
+          ],
+          [
+            1,
+            0,
+            19
+          ]
+        ]
+      },
+      "delta_probe_acc": 0.23333333333333334,
+      "pre_doom": {
+        "correct_action_frac": 0.46808510638297873,
+        "kill_rate": 0.6,
+        "mean_steps": 15.666666666666666,
+        "mean_reward": -9.2
+      },
+      "post_doom": {
+        "correct_action_frac": 0.6196581196581197,
+        "kill_rate": 0.6666666666666666,
+        "mean_steps": 15.6,
+        "mean_reward": 0.2
+      },
+      "delta_doom_acc": 0.15157301327514094,
+      "train": {
+        "n_steps": 300,
+        "online_acc_all": 0.7766666666666666,
+        "online_acc_first_q": 0.8,
+        "online_acc_last_q": 0.7466666666666667,
+        "online_pos_reward_frac": 0.86,
+        "episodes_done": 24,
+        "episodes_killed": 21,
+        "online_curve_20step": [
+          0.85,
+          0.8,
+          0.75,
+          0.75,
+          0.95,
+          0.45,
+          0.8,
+          1.0,
+          0.75,
+          0.85,
+          0.75,
+          0.55,
+          0.85,
+          0.8,
+          0.75
+        ]
+      },
+      "pre_weights": {
+        "w_target_mean": 0.11840606232484181,
+        "w_offtarget_mean": 0.11977690955003102,
+        "w_ratio": 0.9885549958640684,
+        "w_global_mean": 0.11999471485614777
+      },
+      "post_weights": {
+        "w_target_mean": 0.40610353151957196,
+        "w_offtarget_mean": 0.11514447138875046,
+        "w_ratio": 3.526904302235114,
+        "w_global_mean": 0.13184566795825958
+      }
+    }
+  ]
+}
