@@ -25,6 +25,7 @@ import argparse
 import json
 import os
 import time
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -233,14 +234,16 @@ def run_single_condition(
     seed: int,
     condition: str,
     motor_to_action: tuple[int, int, int] = MAPPING_A,
-    n_train_steps: int = 240,
+    n_train_steps: int = 300,
     n_probe_per_class: int = 20,
     n_eval_episodes: int = 15,
     use_axonal_delays: bool = False,
 ) -> dict[str, Any]:
     """Run one complete (seed, condition) experiment from fresh culture to post-eval."""
     t0 = time.perf_counter()
-    rng = np.random.default_rng(1000 * seed + hash(condition) % 997)
+    # Deterministic cross-process seed (immune to PYTHONHASHSEED randomization)
+    cond_offset = zlib.crc32(condition.encode("utf-8")) % 997
+    rng = np.random.default_rng(1000 * seed + cond_offset)
 
     if condition == "no_cells_random":
         culture = None
@@ -295,7 +298,7 @@ def run_single_condition(
 
 def run_reversal_test(
     seed: int,
-    n_train_steps: int = 240,
+    n_train_steps: int = 300,
     n_probe_per_class: int = 20,
     n_eval_episodes: int = 15,
 ) -> dict[str, Any]:
@@ -355,7 +358,7 @@ def main() -> None:
     )
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     parser.add_argument("--conditions", type=str, nargs="+", default=list(ALL_CONDITIONS))
-    parser.add_argument("--steps", type=int, default=240)
+    parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--probe-per-class", type=int, default=20)
     parser.add_argument("--eval-episodes", type=int, default=15)
     parser.add_argument("--out-dir", type=str, default="results")

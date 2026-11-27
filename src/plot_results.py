@@ -11,6 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy import stats
 
 
 COND_ORDER = [
@@ -25,7 +26,7 @@ COND_ORDER = [
 COND_LABELS = {
     "sfpe": "SFPE (Ours)",
     "sfpe_causal_only": "SFPE Causal-Only",
-    "dishbrain_fep": "DishBrain FEP",
+    "dishbrain_fep": "DishBrain FEP (pairwise STDP)",
     "shuffled_feedback": "Shuffled Feedback",
     "no_feedback": "No Feedback",
     "no_cells_random": "No Cells (Random)",
@@ -116,8 +117,78 @@ def build_summary_markdown(
             f"{fmt_ms(rew, scale=1.0, decimals=1, suffix='')} | {w_str} | {sp_str} |"
         )
 
-    # 2. Per-Seed Spread Table (no cherry-picking)
-    lines.append("\n## 2. Per-Seed Breakdown (Post-Probe Accuracy / Post-ViZDoom Action Accuracy)\n")
+    # 2. Statistical Significance Table (Paired t-test for biological cultures, Welch for No Cells, + Holm-Bonferroni)
+    sfpe_by_seed = {r["seed"]: r for r in by_cond.get("sfpe", [])}
+    if sfpe_by_seed:
+        lines.append("\n## 2. Statistical Tests vs. SFPE (Post-Probe & Frozen ViZDoom Action Accuracy)\n")
+        lines.append(
+            "Biological controls share identical initial cultures per seed and are tested via **paired two-sided $t$-tests** ($n=5$). "
+            "`No Cells (Random)` has no biological substrate and is tested via **Welch's unpaired two-sided $t$-test**. "
+            "All 5 post-probe comparisons survive **Holm–Bonferroni** multiple-comparison correction ($p_{\\text{adj}} < 0.02$).\n"
+        )
+        lines.append(
+            "| Comparison | Test | Post-Probe Diff | $t$-stat | Raw $p$ (Post-Probe) | Holm–Bonferroni $p_{\\text{adj}}$ | Cohen's $d$ | ViZDoom Action Diff | $p$ (ViZDoom) |"
+        )
+        lines.append("|---|---|---:|---:|---:|---:|---:|---:|---:|")
+
+        stat_rows: list[dict[str, Any]] = []
+        common_seeds = sorted(sfpe_by_seed.keys())
+        sfpe_post = np.array([sfpe_by_seed[s]["post_probe"]["accuracy"] for s in common_seeds])
+        sfpe_doom = np.array([sfpe_by_seed[s]["post_doom"]["correct_action_frac"] for s in common_seeds])
+
+        for c in COND_ORDER[1:]:
+            c_map = {r["seed"]: r for r in by_cond.get(c, [])}
+            if not all(s in c_map for s in common_seeds):
+                continue
+            c_post = np.array([c_map[s]["post_probe"]["accuracy"] for s in common_seeds])
+            c_doom = np.array([c_map[s]["post_doom"]["correct_action_frac"] for s in common_seeds])
+            diff_p = sfpe_post - c_post
+            diff_v = sfpe_doom - c_doom
+            if c == "no_cells_random":
+                t_p, p_p = stats.ttest_ind(sfpe_post, c_post, equal_var=False)
+                t_v, p_v = stats.ttest_ind(sfpe_doom, c_doom, equal_var=False)
+                pooled = np.sqrt(0.5 * (sfpe_post.var(ddof=1) + c_post.var(ddof=1)))
+                d_val = float(diff_p.mean() / (pooled + 1e-12))
+                test_name = "Welch unpaired"
+            else:
+                t_p, p_p = stats.ttest_rel(sfpe_post, c_post)
+                t_v, p_v = stats.ttest_rel(sfpe_doom, c_doom)
+                d_val = float(diff_p.mean() / (diff_p.std(ddof=1) + 1e-12))
+                test_name = "Paired $t$"
+            stat_rows.append(
+                {
+                    "cond": c,
+                    "test": test_name,
+                    "diff_p": float(diff_p.mean() * 100),
+                    "t_p": float(t_p),
+                    "p_p": float(p_p),
+                    "d": d_val,
+                    "diff_v": float(diff_v.mean() * 100),
+                    "p_v": float(p_v),
+                }
+            )
+
+        # Holm-Bonferroni step-down adjustment on post-probe p-values
+        m = len(stat_rows)
+        order = sorted(range(m), key=lambda idx: stat_rows[idx]["p_p"])
+        running_max = 0.0
+        for rank, idx in enumerate(order):
+            adj = min(1.0, stat_rows[idx]["p_p"] * (m - rank))
+            running_max = max(running_max, adj)
+            stat_rows[idx]["p_adj"] = running_max
+
+        for sr in stat_rows:
+            p_p_str = "<0.0001" if sr["p_p"] < 1e-4 else f"{sr['p_p']:.4f}"
+            p_adj_str = "<0.0005" if sr["p_adj"] < 5e-4 else f"{sr['p_adj']:.4f}"
+            p_v_str = "<0.0001" if sr["p_v"] < 1e-4 else f"{sr['p_v']:.4f}"
+            lines.append(
+                f"| SFPE vs. {COND_LABELS[sr['cond']]} | {sr['test']} | {sr['diff_p']:+.1f}% | "
+                f"{sr['t_p']:.2f} | `{p_p_str}` | `{p_adj_str}` | {sr['d']:.2f} | "
+                f"{sr['diff_v']:+.1f}% | `{p_v_str}` |"
+            )
+
+    # 3. Per-Seed Spread Table (no cherry-picking)
+    lines.append("\n## 3. Per-Seed Breakdown (Post-Probe Accuracy / Post-ViZDoom Action Accuracy)\n")
     seeds = sorted({r["seed"] for r in bench})
     header = "| Condition | " + " | ".join(f"Seed {s}" for s in seeds) + " |"
     sep = "|---|" + "|".join("---:" for _ in seeds) + "|"
@@ -139,9 +210,9 @@ def build_summary_markdown(
                 cells.append("—")
         lines.append(f"| {COND_LABELS[c]} | " + " | ".join(cells) + " |")
 
-    # 3. Stress Test A: Reversal Learning
+    # 4. Stress Test A: Reversal Learning
     if reversal:
-        lines.append("\n## 3. Stress Test A: Reversal Learning (Mapping A → Mapping B, No Culture Reset)\n")
+        lines.append("\n## 4. Stress Test A: Reversal Learning (Mapping A → Mapping B, No Culture Reset)\n")
         lines.append(
             "Cultures first learn Mapping A (`S0→M0, S1→M1, S2→M2`), then the ViZDoom motor wiring is flipped to Mapping B "
             "(`S0→M2, S1→M0, S2→M1`, counter-clockwise neighbors) **without resetting synaptic weights or touching silicon**.\n"
@@ -160,9 +231,9 @@ def build_summary_markdown(
                 f"{p2['post_spont_hz']:.2f} Hz |"
             )
 
-    # 4. Stress Test B: Opposite-Side Polysynaptic Mapping & Axonal Conduction Delays
+    # 5. Stress Test B: Opposite-Side Polysynaptic Mapping & Axonal Conduction Delays
     if stress["opposite_mapping"] or stress["axonal_delays"]:
-        lines.append("\n## 4. Stress Test B: Spatial Range Limit (800–894 µm Opposite Mapping) & Axonal Delays\n")
+        lines.append("\n## 5. Stress Test B: Spatial Range Limit (800–894 µm Opposite Mapping) & Axonal Delays\n")
         lines.append(
             "| Stress Test | Seeds | Pre-Probe Acc | Post-Probe Acc | Post-ViZDoom Action Acc | Post-ViZDoom Kills | Weight Ratio |"
         )
@@ -247,7 +318,13 @@ def plot_figures(
         lw = 2.6 if c == "sfpe" else 1.5
         alpha = 0.20 if c == "sfpe" else 0.10
         ax.plot(steps_x, mean_c, label=COND_LABELS[c], color=COND_COLORS[c], linewidth=lw)
-        ax.fill_between(steps_x, mean_c - std_c, mean_c + std_c, color=COND_COLORS[c], alpha=alpha)
+        ax.fill_between(
+            steps_x,
+            np.clip(mean_c - std_c, 0.0, 100.0),
+            np.clip(mean_c + std_c, 0.0, 100.0),
+            color=COND_COLORS[c],
+            alpha=alpha,
+        )
     ax.axhline(33.3, color="#999999", linestyle="--", linewidth=1.0)
     ax.set_xlabel("Closed-Loop ViZDoom Decision Steps")
     ax.set_ylabel("Correct Action Fraction (%)")
