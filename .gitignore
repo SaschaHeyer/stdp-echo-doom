@@ -2,6 +2,6 @@
 __pycache__/
 *.pyc
 results/*.npz
-results/*.png
+!results/learning_curves.png
 vendor/
 .DS_Store
